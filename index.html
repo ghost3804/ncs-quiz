@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCS 능력단위 문제은행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 조리실 실무 교재처럼 단정하고 친절하게
+IDEA: 번철 위 주문 전표 — 문항 하나가 전표 한 장
+PICTURE: 실제로 풀고 채점되는 시험지 자체
+COLOUR and TYPE: 흰 바탕, 간장색 잉크, 달걀노른자 강조 / Noto Sans KR
+LAYOUT: 상단 제목·탭, 아래 한 줄 흐름의 문항 카드
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17120e);--ink:light-dark(#2a1a0f,#f3ece4);--soft:light-dark(#6d5a4b,#bcae9f);--line:light-dark(#eadfd3,#3a2e25);--card:light-dark(#fffaf3,#211913);--yolk:#f2a900;--soy:light-dark(#4a2c17,#2b1a0e);--ok:light-dark(#1f7a4d,#5fd39a);--ng:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.top{background:var(--soy);color:#fff7ea}
+.top h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:0 0 10px;font-weight:900;text-wrap:balance}
+.top p{margin:0;max-width:62ch;color:#f1dcc4}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:14px}
+.chip b{color:var(--yolk)}
+.tabs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;background:rgba(255,255,255,.14);color:#fff7ea}
+.tabs button[aria-selected=true]{background:var(--yolk);color:#2a1a0f}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar select,.bar button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.bar .go{background:var(--yolk);border:0;color:#2a1a0f;font-weight:700;padding:0 20px;cursor:pointer}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-bottom:14px}
+.q .tag{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--soft);margin-bottom:6px}
+.q .tag span{border:1px solid var(--line);border-radius:6px;padding:0 8px}
+.q .tag .ty{background:var(--yolk);color:#2a1a0f;border-color:var(--yolk);font-weight:700}
+.q h3{font-size:17px;margin:0 0 12px;font-weight:700}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer;min-height:44px}
+.opt:hover{background:light-dark(#fbefdc,#2c2119)}
+.opt input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--yolk)}
+.tf{display:flex;gap:10px}
+.tf label{flex:1;max-width:140px;justify-content:center;border:1px solid var(--line);font-weight:900;font-size:20px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
+.pair:first-of-type{border-top:0}
+.pair select,input.sa{font:inherit;font-size:16px;width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.ans{margin-top:12px;padding:10px 12px;border-radius:10px;background:light-dark(#fff3d6,#2e2313);font-size:15px}
+.ans b{font-weight:700}
+.q.right{border-color:var(--ok)}.q.wrong{border-color:var(--ng)}
+.mark{font-weight:900;margin-left:auto}.right .mark{color:var(--ok)}.wrong .mark{color:var(--ng)}
+.score{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:2px solid var(--yolk);border-radius:16px;padding:20px;margin-bottom:20px}
+.big{font-size:clamp(48px,10vw,72px);font-weight:900;line-height:1}
+.big small{font-size:20px;font-weight:700}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--yolk)}
+.row em{font-style:normal;text-align:right;font-weight:700;white-space:nowrap}
+.note{font-size:13px;color:var(--soft)}
+.submit{display:block;width:100%;font:inherit;font-weight:900;font-size:18px;min-height:54px;border:0;border-radius:12px;background:var(--soy);color:#fff7ea;cursor:pointer;margin-top:8px}
+.hide{display:none}
+.unitpick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-weight:700}
+.unitpick select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:0 12px;background:#fff7ea;color:#2a1a0f;max-width:100%}
+@media(max-width:600px){.score{grid-template-columns:1fr}.pair{grid-template-columns:1fr;gap:4px}.row{grid-template-columns:6.5em minmax(0,1fr) 3.2em}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .6s ease}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1 id="title">NCS 능력단위 문제은행</h1>
+    <p id="desc">과정평가형 지필평가 대비 연습용 문제은행입니다.</p>
+    <label class="unitpick">능력단위 <select id="unit" aria-label="능력단위 선택"></select></label>
+    <div class="meta" id="meta"></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-bank" aria-selected="true">문제은행 검수</button>
+      <button role="tab" id="tab-exam" aria-selected="false">시험 미리보기 (랜덤 출제·자동 채점)</button>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <section id="bank">
+      <div class="bar">
+        <select id="fType" aria-label="유형"><option value="">전체 유형</option><option value="mt">연결형</option><option value="tf">진위형</option><option value="mc">선다형</option><option value="sa">단답형</option></select>
+        <select id="fEl" aria-label="능력단위요소"><option value="">전체 요소</option><option value="1">1. 전·적 재료 준비하기</option><option value="2">2. 전·적 조리하기</option><option value="3">3. 전·적 담기</option></select>
+        <span class="note" id="cnt"></span>
+      </div>
+      <div id="bankList"></div>
+    </section>
+
+    <section id="exam" class="hide">
+      <div class="bar">
+        <span>연결형 <select id="nMt"></select></span>
+        <span>진위형 <select id="nTf"></select></span>
+        <span>선다형 <select id="nMc"></select></span>
+        <span>단답형 <select id="nSa"></select></span>
+        <button class="go" id="draw">새 시험지 뽑기</button>
+      </div>
+      <div id="result"></div>
+      <div id="paper"></div>
+      <button class="submit hide" id="submit">제출하고 채점하기</button>
+      <p class="note">배점: 진위형 1점, 선다형·단답형 2점, 연결형은 짝 하나당 1점. 합계를 100점 만점으로 환산합니다.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+let EL={},Q=[],cur=[];
+const TY={mt:'연결형',tf:'진위형',mc:'선다형',sa:'단답형'};
+const PT={tf:1,mc:2,sa:2};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[\s·.,()（）'"℃]/g,'').replace(/도$/,'').replace(/[-～〜∼]/g,'~');
+const tag=q=>`<div class="tag"><span class="ty">${TY[q.t]}</span><span>${q.id}</span><span>요소 ${q.el}. ${EL[q.el]}</span><span>학습내용 ${q.ref}</span><span class="mark"></span></div>`;
+const answerText=q=>q.t==='tf'?q.a:q.t==='mc'?`${q.a+1}번 ${q.opts[q.a]}`:q.t==='sa'?`${q.a} (허용: ${q.acc.join(', ')})`:q.pairs.map(p=>`${p[0]} → ${p[1]}`).join('<br>');
+
+function setup(u){
+EL=u.elements;Q=u.questions;cur=[];
+$('#title').textContent=u.name+' 문제은행';
+$('#desc').textContent=`${u.course} · ${u.code} · 출처: ${u.source}`;
+const counts={};Q.forEach(q=>counts[q.t]=(counts[q.t]||0)+1);
+$('#meta').innerHTML=`<span class="chip">총 <b>${Q.length}</b>문항</span>`+Object.keys(TY).map(k=>`<span class="chip">${TY[k]} <b>${counts[k]||0}</b></span>`).join('')+`<span class="chip">${esc(u.status||'')}</span>`;
+$('#fEl').innerHTML='<option value="">전체 요소</option>'+Object.keys(EL).map(k=>`<option value="${k}">${k}. ${esc(EL[k])}</option>`).join('');
+fillCounts();renderBank();$('#paper').innerHTML='';$('#result').innerHTML='';$('#submit').classList.add('hide');if($('#tab-exam').getAttribute('aria-selected')==='true')draw();
+}
+
+function renderBank(){
+  const ft=$('#fType').value,fe=$('#fEl').value;
+  const list=Q.filter(q=>(!ft||q.t===ft)&&(!fe||String(q.el)===fe));
+  $('#cnt').textContent=`${list.length}문항 표시`;
+  $('#bankList').innerHTML=list.map(q=>`<article class="q">${tag(q)}<h3>${esc(q.q)}</h3>`+
+    (q.t==='mc'?q.opts.map((o,i)=>`<div class="opt">${i+1}) ${esc(o)}</div>`).join(''):'')+
+    `<div class="ans"><b>정답</b> ${q.t==='mt'?answerText(q).split('<br>').map(esc).join('<br>'):esc(answerText(q))}${q.why?`<br><b>근거</b> ${esc(q.why)}`:''}</div></article>`).join('');
+}
+$('#fType').addEventListener('change',renderBank);$('#fEl').addEventListener('change',renderBank);
+
+const pool=t=>Q.filter(q=>q.t===t);
+function fillCounts(){[['#nMt','mt',1],['#nTf','tf',6],['#nMc','mc',6],['#nSa','sa',4]].forEach(([id,t,d])=>{
+  const n=pool(t).length;$(id).innerHTML=Array.from({length:n+1},(_,i)=>`<option${i===Math.min(d,n)?' selected':''}>${i}</option>`).join('');
+});}
+function draw(){
+  const want={mt:+$('#nMt').value,tf:+$('#nTf').value,mc:+$('#nMc').value,sa:+$('#nSa').value};
+  cur=['mt','tf','mc','sa'].flatMap(t=>shuf(pool(t)).slice(0,want[t])).map(q=>({...q,order:q.t==='mc'?shuf(q.opts.map((_,i)=>i)):null,rights:q.t==='mt'?shuf(q.pairs.map(p=>p[1])):null}));
+  $('#result').innerHTML='';
+  $('#paper').innerHTML=cur.map((q,n)=>{
+    let body='';
+    if(q.t==='tf')body=`<div class="tf">${['O','X'].map(v=>`<label class="opt"><input type="radio" name="a${n}" value="${v}">${v}</label>`).join('')}</div>`;
+    if(q.t==='mc')body=q.order.map((oi,k)=>`<label class="opt"><input type="radio" name="a${n}" value="${oi}"><span>${k+1}) ${esc(q.opts[oi])}</span></label>`).join('');
+    if(q.t==='sa')body=`<input class="sa" name="a${n}" autocomplete="off" placeholder="답을 입력하세요">`;
+    if(q.t==='mt')body=q.pairs.map((p,k)=>`<div class="pair"><span>${esc(p[0])}</span><select name="a${n}_${k}"><option value="">선택</option>${q.rights.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`).join('');
+    return `<article class="q" id="p${n}">${tag(q).replace(/<span>Q\d+<\/span>/,`<span>${n+1}번</span>`)}<h3>${esc(q.q)}</h3>${body}<div class="ans hide"></div></article>`;
+  }).join('');
+  $('#submit').classList.toggle('hide',!cur.length);
+}
+function grade(){
+  let got=0,max=0;const byEl={};Object.keys(EL).forEach(k=>byEl[k]=[0,0]);
+  cur.forEach((q,n)=>{
+    const box=$('#p'+n);let g=0,m=0,ok=false;
+    if(q.t==='mt'){m=q.pairs.length;q.pairs.forEach((p,k)=>{if(box.querySelector(`[name="a${n}_${k}"]`).value===p[1])g++});ok=g===m}
+    else{m=PT[q.t];
+      let v=q.t==='sa'?box.querySelector('input').value:(box.querySelector(`input[name="a${n}"]:checked`)||{}).value;
+      if(q.t==='tf')ok=v===q.a;if(q.t==='mc')ok=String(v)===String(q.a);if(q.t==='sa')ok=!!v&&q.acc.some(a=>norm(a)===norm(v));
+      g=ok?m:0}
+    got+=g;max+=m;byEl[q.el][0]+=g;byEl[q.el][1]+=m;
+    box.classList.remove('right','wrong');box.classList.add(ok?'right':'wrong');
+    box.querySelector('.mark').textContent=ok?'정답':(q.t==='mt'?`${g}/${m} 맞음`:'오답');
+    const a=box.querySelector('.ans');a.classList.remove('hide');
+    a.innerHTML=`<b>정답</b> ${q.t==='mt'?q.pairs.map(p=>esc(p[0]+' → '+p[1])).join('<br>'):esc(answerText(q))}${q.why?`<br><b>근거</b> ${esc(q.why)}`:''}`;
+  });
+  const pct=max?Math.round(got/max*100):0;
+  $('#result').innerHTML=`<div class="score"><div><div class="big">${pct}<small>점</small></div><div class="note">${got} / ${max}점 · 100점 환산</div></div><div>`+
+    Object.keys(byEl).filter(e=>byEl[e][1]).map(e=>{const p=Math.round(byEl[e][0]/byEl[e][1]*100);return `<div class="row"><span>요소 ${e}. ${esc(EL[e])}</span><div class="track"><i style="width:0" data-w="${p}"></i></div><em>${p}점</em></div>`}).join('')+`</div></div>`;
+  requestAnimationFrame(()=>document.querySelectorAll('.track i').forEach(i=>i.style.width=i.dataset.w+'%'));
+  $('#result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#draw').addEventListener('click',draw);$('#submit').addEventListener('click',grade);
+
+function tab(which){
+  const isBank=which==='bank';
+  $('#tab-bank').setAttribute('aria-selected',isBank);$('#tab-exam').setAttribute('aria-selected',!isBank);
+  $('#bank').classList.toggle('hide',!isBank);$('#exam').classList.toggle('hide',isBank);
+  if(!isBank&&!cur.length)draw();
+}
+$('#tab-bank').addEventListener('click',()=>tab('bank'));$('#tab-exam').addEventListener('click',()=>tab('exam'));
+let units=[];
+async function loadUnit(file){
+  try{const r=await fetch('data/'+file);setup(await r.json())}
+  catch(e){$('#bankList').innerHTML='<p class="note">문제 파일을 불러오지 못했습니다.</p>'}
+}
+(async()=>{
+  try{units=await (await fetch('data/units.json')).json()}catch(e){units=[]}
+  $('#unit').innerHTML=units.map((u,i)=>`<option value="${i}">${esc(u.name)} (${esc(u.code)}) · ${u.count}문항</option>`).join('');
+  const h=location.hash.slice(1);let i=Math.max(0,units.findIndex(u=>u.code===h));
+  $('#unit').value=i;
+  $('#unit').addEventListener('change',()=>{const u=units[$('#unit').value];location.hash=u.code;loadUnit(u.file)});
+  if(units[i])loadUnit(units[i].file);
+})();
+}
+</script>
+</body>
+</html>
