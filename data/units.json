@@ -94,9 +94,9 @@
   "name": "음식 안전관리",
   "course": "한식조리산업기사",
   "hours": 15,
-  "file": null,
-  "count": 0,
-  "status": "준비 중"
+  "file": "1301010002_21v1.json",
+  "count": 45,
+  "status": "검수 전 초안"
  },
  {
   "code": "1301010112_21v4",
