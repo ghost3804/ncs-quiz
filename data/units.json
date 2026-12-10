@@ -112,9 +112,9 @@
   "name": "음식 위생관리",
   "course": "한식조리산업기사",
   "hours": 15,
-  "file": null,
-  "count": 0,
-  "status": "준비 중"
+  "file": "1301010001_21v1.json",
+  "count": 47,
+  "status": "검수 전 초안"
  },
  {
   "code": "1301010113_21v4",
