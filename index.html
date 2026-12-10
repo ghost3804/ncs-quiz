@@ -60,8 +60,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .note{font-size:13px;color:var(--soft)}
 .submit{display:block;width:100%;font:inherit;font-weight:900;font-size:18px;min-height:54px;border:0;border-radius:12px;background:var(--soy);color:#fff7ea;cursor:pointer;margin-top:8px}
 .hide{display:none}
-.unitpick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-weight:700}
-.unitpick select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:0 12px;background:#fff7ea;color:#2a1a0f;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.unit{font:inherit;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:96px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.unit b{font-size:17px}.unit small{color:var(--soft);font-size:13px}
+.unit .st{margin-top:auto;font-size:13px;font-weight:700;color:#2a1a0f;background:var(--yolk);border-radius:6px;padding:1px 8px;align-self:flex-start}
+.unit[disabled]{cursor:default;opacity:.55}.unit[disabled] .st{background:var(--line);color:var(--soft)}
+.unit:not([disabled]):hover{border-color:var(--yolk)}
+.back{font:inherit;font-weight:700;border:0;background:none;color:#f1dcc4;padding:0;min-height:44px;cursor:pointer;text-decoration:underline}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 @media(max-width:600px){.score{grid-template-columns:1fr}.pair{grid-template-columns:1fr;gap:4px}.row{grid-template-columns:6.5em minmax(0,1fr) 3.2em}}
 @media(prefers-reduced-motion:no-preference){.track i{transition:width .6s ease}}
 </style>
@@ -71,9 +77,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="wrap">
     <h1 id="title">NCS 능력단위 문제은행</h1>
     <p id="desc">과정평가형 지필평가 대비 연습용 문제은행입니다.</p>
-    <label class="unitpick">능력단위 <select id="unit" aria-label="능력단위 선택"></select></label>
+    <button class="back hide" id="back">← 능력단위 다시 고르기</button>
     <div class="meta" id="meta"></div>
-    <div class="tabs" role="tablist">
+    <div class="tabs hide" id="tabs" role="tablist">
       <button role="tab" id="tab-bank" aria-selected="true">문제은행 검수</button>
       <button role="tab" id="tab-exam" aria-selected="false">시험 미리보기 (랜덤 출제·자동 채점)</button>
     </div>
@@ -82,7 +88,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
 <main class="band">
   <div class="wrap">
-    <section id="bank">
+    <section id="pick">
+      <h2 style="margin:0 0 6px;font-size:22px">능력단위를 고르세요</h2>
+      <p class="note" style="margin:0 0 16px">한식조리산업기사 필수능력단위 15개 · 문제가 준비된 단위만 열립니다.</p>
+      <div class="grid" id="units"></div>
+    </section>
+
+    <section id="bank" class="hide">
       <div class="bar">
         <select id="fType" aria-label="유형"><option value="">전체 유형</option><option value="mt">연결형</option><option value="tf">진위형</option><option value="mc">선다형</option><option value="sa">단답형</option></select>
         <select id="fEl" aria-label="능력단위요소"><option value="">전체 요소</option><option value="1">1. 전·적 재료 준비하기</option><option value="2">2. 전·적 조리하기</option><option value="3">3. 전·적 담기</option></select>
@@ -127,7 +139,7 @@ $('#desc').textContent=`${u.course} · ${u.code} · 출처: ${u.source}`;
 const counts={};Q.forEach(q=>counts[q.t]=(counts[q.t]||0)+1);
 $('#meta').innerHTML=`<span class="chip">총 <b>${Q.length}</b>문항</span>`+Object.keys(TY).map(k=>`<span class="chip">${TY[k]} <b>${counts[k]||0}</b></span>`).join('')+`<span class="chip">${esc(u.status||'')}</span>`;
 $('#fEl').innerHTML='<option value="">전체 요소</option>'+Object.keys(EL).map(k=>`<option value="${k}">${k}. ${esc(EL[k])}</option>`).join('');
-fillCounts();renderBank();$('#paper').innerHTML='';$('#result').innerHTML='';$('#submit').classList.add('hide');if($('#tab-exam').getAttribute('aria-selected')==='true')draw();
+fillCounts();renderBank();$('#paper').innerHTML='';$('#result').innerHTML='';$('#submit').classList.add('hide');showUnit(true);window.scrollTo(0,0);
 }
 
 function renderBank(){
@@ -189,17 +201,29 @@ function tab(which){
 }
 $('#tab-bank').addEventListener('click',()=>tab('bank'));$('#tab-exam').addEventListener('click',()=>tab('exam'));
 let units=[];
+function showUnit(on){
+  $('#pick').classList.toggle('hide',on);$('#tabs').classList.toggle('hide',!on);$('#back').classList.toggle('hide',!on);
+  if(on){tab($('#tab-exam').getAttribute('aria-selected')==='true'?'exam':'bank')}
+  else{$('#bank').classList.add('hide');$('#exam').classList.add('hide');
+    $('#title').textContent='NCS 능력단위 문제은행';$('#desc').textContent='과정평가형 지필평가 대비 연습용 문제은행입니다. 능력단위를 고르면 문제가 나옵니다.';
+    const ready=units.filter(u=>u.file);
+    $('#meta').innerHTML=`<span class="chip">필수능력단위 <b>${units.length}</b>개</span><span class="chip">준비됨 <b>${ready.length}</b>개</span><span class="chip">총 <b>${ready.reduce((a,u)=>a+u.count,0)}</b>문항</span>`}
+}
 async function loadUnit(file){
   try{const r=await fetch('data/'+file);setup(await r.json())}
   catch(e){$('#bankList').innerHTML='<p class="note">문제 파일을 불러오지 못했습니다.</p>'}
 }
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));const u=units.find(x=>x.code===h&&x.file);
+  if(u)loadUnit(u.file);else showUnit(false);
+}
 (async()=>{
   try{units=await (await fetch('data/units.json')).json()}catch(e){units=[]}
-  $('#unit').innerHTML=units.map((u,i)=>`<option value="${i}">${esc(u.name)} (${esc(u.code)}) · ${u.count}문항</option>`).join('');
-  const h=location.hash.slice(1);let i=Math.max(0,units.findIndex(u=>u.code===h));
-  $('#unit').value=i;
-  $('#unit').addEventListener('change',()=>{const u=units[$('#unit').value];location.hash=u.code;loadUnit(u.file)});
-  if(units[i])loadUnit(units[i].file);
+  $('#units').innerHTML=units.map(u=>`<button class="unit" data-code="${esc(u.code)}"${u.file?'':' disabled'}><b>${esc(u.name)}</b><small>${esc(u.code)} · ${u.hours}시간</small><span class="st">${u.file?u.count+'문항':'준비 중'}</span></button>`).join('');
+  $('#units').addEventListener('click',e=>{const b=e.target.closest('.unit');if(b&&!b.disabled)location.hash=b.dataset.code});
+  $('#back').addEventListener('click',()=>{location.hash=''});
+  window.addEventListener('hashchange',route);
+  route();
 })();
 }
 </script>

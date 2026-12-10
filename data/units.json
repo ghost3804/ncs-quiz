@@ -3,8 +3,135 @@
   "code": "1301010127_21v4",
   "name": "한식 전·적조리",
   "course": "한식조리산업기사",
+  "hours": 30,
   "file": "1301010127_21v4.json",
   "count": 47,
   "status": "검수 전 초안"
+ },
+ {
+  "code": "1301010128_21v4",
+  "name": "한식 튀김조리",
+  "course": "한식조리산업기사",
+  "hours": 15,
+  "file": "1301010128_21v4.json",
+  "count": 51,
+  "status": "검수 전 초안"
+ },
+ {
+  "code": "1301010003_21v1",
+  "name": "음식 메뉴관리",
+  "course": "한식조리산업기사",
+  "hours": 15,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010109_21v4",
+  "name": "한식 구이조리",
+  "course": "한식조리산업기사",
+  "hours": 30,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010103_21v4",
+  "name": "한식 면류조리",
+  "course": "한식조리산업기사",
+  "hours": 30,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010111_21v4",
+  "name": "김치조리",
+  "course": "한식조리산업기사",
+  "hours": 30,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010126_21v4",
+  "name": "한식 볶음조리",
+  "course": "한식조리산업기사",
+  "hours": 30,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010130_21v4",
+  "name": "한식 숙채조리",
+  "course": "한식조리산업기사",
+  "hours": 30,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010104_21v4",
+  "name": "한식 국·탕조리",
+  "course": "한식조리산업기사",
+  "hours": 15,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010124_21v4",
+  "name": "한식 전골조리",
+  "course": "한식조리산업기사",
+  "hours": 30,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010002_21v1",
+  "name": "음식 안전관리",
+  "course": "한식조리산업기사",
+  "hours": 15,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010112_21v4",
+  "name": "음청류조리",
+  "course": "한식조리산업기사",
+  "hours": 15,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010001_21v1",
+  "name": "음식 위생관리",
+  "course": "한식조리산업기사",
+  "hours": 15,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010113_21v4",
+  "name": "한과조리",
+  "course": "한식조리산업기사",
+  "hours": 30,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
+ },
+ {
+  "code": "1301010106_21v4",
+  "name": "한식 찜·선조리",
+  "course": "한식조리산업기사",
+  "hours": 30,
+  "file": null,
+  "count": 0,
+  "status": "준비 중"
  }
 ]
